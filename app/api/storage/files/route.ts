@@ -41,7 +41,7 @@ export async function GET() {
       console.error("[Storage API] 파일 목록 조회 실패:", {
         userId,
         error: error.message,
-        code: error.statusCode,
+        code: (error as any)?.status ?? null,
         timestamp: new Date().toISOString(),
       });
       return NextResponse.json(

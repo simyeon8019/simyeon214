@@ -7,29 +7,31 @@
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS "pg_trgm"; -- For text search
 
+-- BEGIN SKIP: USERS TABLE (Method 1 사전 보강으로 대체)
 -- =====================================================
 -- 1. USERS TABLE
 -- =====================================================
-CREATE TABLE IF NOT EXISTS users (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  clerk_id TEXT UNIQUE NOT NULL, -- Clerk user ID
-  username TEXT UNIQUE NOT NULL CHECK (LENGTH(username) BETWEEN 2 AND 20),
-  email TEXT UNIQUE NOT NULL CHECK (email ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'),
-  full_name TEXT CHECK (LENGTH(full_name) <= 100),
-  bio TEXT CHECK (LENGTH(bio) <= 150),
-  website TEXT CHECK (LENGTH(website) <= 200),
-  profile_image_url TEXT,
-  is_private BOOLEAN DEFAULT false NOT NULL,
-  is_verified BOOLEAN DEFAULT false NOT NULL,
-  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
-  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
-);
-
--- Indexes
-CREATE INDEX IF NOT EXISTS idx_users_clerk_id ON users(clerk_id);
-CREATE INDEX IF NOT EXISTS idx_users_username ON users(username);
-CREATE INDEX IF NOT EXISTS idx_users_username_trgm ON users USING gin(username gin_trgm_ops);
-CREATE INDEX IF NOT EXISTS idx_users_created_at ON users(created_at DESC);
+-- CREATE TABLE IF NOT EXISTS users (
+--   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+--   clerk_id TEXT UNIQUE NOT NULL, -- Clerk user ID
+--   username TEXT UNIQUE NOT NULL CHECK (LENGTH(username) BETWEEN 2 AND 20),
+--   email TEXT UNIQUE NOT NULL CHECK (email ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$'),
+--   full_name TEXT CHECK (LENGTH(full_name) <= 100),
+--   bio TEXT CHECK (LENGTH(bio) <= 150),
+--   website TEXT CHECK (LENGTH(website) <= 200),
+--   profile_image_url TEXT,
+--   is_private BOOLEAN DEFAULT false NOT NULL,
+--   is_verified BOOLEAN DEFAULT false NOT NULL,
+--   created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+--   updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+-- );
+--
+-- -- Indexes
+-- CREATE INDEX IF NOT EXISTS idx_users_clerk_id ON users(clerk_id);
+-- CREATE INDEX IF NOT EXISTS idx_users_username ON users(username);
+-- CREATE INDEX IF NOT EXISTS idx_users_username_trgm ON users USING gin(username gin_trgm_ops);
+-- CREATE INDEX IF NOT EXISTS idx_users_created_at ON users(created_at DESC);
+-- END SKIP: USERS TABLE
 
 -- =====================================================
 -- 2. INTERESTS (관심사 카테고리)

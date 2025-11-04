@@ -74,7 +74,7 @@ export async function DELETE(
         userId,
         filePath: decodedFilePath,
         error: error.message,
-        code: error.statusCode,
+        code: (error as any)?.status ?? null,
         timestamp: new Date().toISOString(),
       });
       return NextResponse.json(

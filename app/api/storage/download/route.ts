@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
       console.warn("[Storage API] 인증되지 않은 사용자 다운로드 시도");
       return NextResponse.json(
         { error: "인증이 필요합니다." },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
       console.warn("[Storage API] 파일 경로가 제공되지 않음");
       return NextResponse.json(
         { error: "파일 경로가 필요합니다." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -50,7 +50,7 @@ export async function GET(request: NextRequest) {
       });
       return NextResponse.json(
         { error: "파일 접근 권한이 없습니다." },
-        { status: 403 }
+        { status: 403 },
       );
     }
 
@@ -71,7 +71,7 @@ export async function GET(request: NextRequest) {
         userId,
         filePath,
         error: error.message,
-        code: error.statusCode,
+        code: (error as any)?.status ?? null,
         timestamp: new Date().toISOString(),
       });
       return NextResponse.json(
@@ -79,7 +79,7 @@ export async function GET(request: NextRequest) {
           error: "파일 다운로드에 실패했습니다.",
           details: error.message,
         },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -90,7 +90,7 @@ export async function GET(request: NextRequest) {
       });
       return NextResponse.json(
         { error: "파일을 찾을 수 없습니다." },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
@@ -107,15 +107,16 @@ export async function GET(request: NextRequest) {
     return new NextResponse(data, {
       headers: {
         "Content-Type": "application/octet-stream",
-        "Content-Disposition": `attachment; filename="${encodeURIComponent(fileName)}"`,
+        "Content-Disposition": `attachment; filename="${encodeURIComponent(
+          fileName,
+        )}"`,
       },
     });
   } catch (error) {
     console.error("[Storage API] 파일 다운로드 API 에러:", error);
     return NextResponse.json(
       { error: "서버 오류가 발생했습니다." },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
-
