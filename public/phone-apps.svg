@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- Background -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc" />
+      <stop offset="1" stop-color="#ffffff" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+
+  <!-- Phone body -->
+  <g transform="translate(230 60)">
+    <rect x="0" y="0" rx="36" ry="36" width="340" height="480" fill="#0f172a" opacity="0.9"/>
+    <rect x="14" y="20" rx="28" ry="28" width="312" height="440" fill="#ffffff"/>
+    <!-- Speaker notch -->
+    <rect x="150" y="8" rx="3" ry="3" width="40" height="6" fill="#e5e7eb"/>
+
+    <!-- App grid -->
+    <!-- Row 1 -->
+    <g transform="translate(44 60)">
+      <!-- Maps app icon -->
+      <rect width="80" height="80" rx="18" fill="#3C6E71"/>
+      <circle cx="40" cy="40" r="26" fill="#e2f0f1"/>
+      <path d="M40 24c-8 0-14 6-14 14 0 11 14 26 14 26s14-15 14-26c0-8-6-14-14-14zm0 19a5 5 0 1 1 0-10 5 5 0 0 1 0 10z" fill="#1f3b3d"/>
+      <text x="40" y="100" text-anchor="middle" fill="#334155" font-family="system-ui, -apple-system, Segoe UI, Roboto" font-size="12">지도</text>
+    </g>
+
+    <!-- Food app icon -->
+    <g transform="translate(44 60) translate(104 0)">
+      <rect width="80" height="80" rx="18" fill="#FFD166"/>
+      <path d="M28 22v36m8-24v24m8-20v20m16-36c4 0 8 4 8 8 0 7-8 8-8 16v12" stroke="#1f2937" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <text x="40" y="100" text-anchor="middle" fill="#334155" font-family="system-ui, -apple-system, Segoe UI, Roboto" font-size="12">맛집</text>
+    </g>
+
+    <!-- Subway app icon -->
+    <g transform="translate(44 60) translate(208 0)">
+      <rect width="80" height="80" rx="18" fill="#0ea5e9"/>
+      <rect x="20" y="24" width="40" height="36" rx="6" fill="#e0f2fe" stroke="#075985" stroke-width="4"/>
+      <circle cx="30" cy="66" r="4" fill="#075985"/>
+      <circle cx="50" cy="66" r="4" fill="#075985"/>
+      <path d="M24 46h32" stroke="#075985" stroke-width="4"/>
+      <text x="40" y="100" text-anchor="middle" fill="#334155" font-family="system-ui, -apple-system, Segoe UI, Roboto" font-size="12">지하철</text>
+    </g>
+
+    <!-- Row 2 (filler icons for realism) -->
+    <g transform="translate(44 60) translate(0 128)" opacity="0.7">
+      <rect width="80" height="80" rx="18" fill="#e2e8f0"/>
+      <rect x="104" width="80" height="80" rx="18" fill="#e2e8f0"/>
+      <rect x="208" width="80" height="80" rx="18" fill="#e2e8f0"/>
+    </g>
+  </g>
+
+  <!-- Caption -->
+  <text x="400" y="560" text-anchor="middle" fill="#64748b" font-family="system-ui, -apple-system, Segoe UI, Roboto" font-size="14">
+    여러 앱을 오가며 정보 탐색
+  </text>
+</svg>
+
